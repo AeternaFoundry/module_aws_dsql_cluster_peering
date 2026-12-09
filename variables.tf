@@ -7,6 +7,8 @@ Required:
     - witness_region
 Optional:
     - region
+    - timeouts (block):
+        - create (optional)
 EOT
 
   type = map(object({
@@ -14,6 +16,9 @@ EOT
     identifier     = string
     witness_region = string
     region         = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+    }))
   }))
 }
 

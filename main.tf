@@ -5,5 +5,12 @@ resource "aws_dsql_cluster_peering" "dsql_cluster_peerings" {
   identifier     = each.value.identifier
   witness_region = each.value.witness_region
   region         = each.value.region
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+    }
+  }
 }
 
